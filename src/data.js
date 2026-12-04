@@ -77,8 +77,8 @@ export const PROJECTS = [
   },
   {
     id: 5,
-    name: "Arabic Sentiment Analysis",
-    subtitle: "Fine-tuned AraBERT with a REST API",
+    name: "Sada · صدى",
+    subtitle: "Arabic sentiment analysis with fine-tuned AraBERT",
     desc: "Classifies Arabic tweets and reviews as positive, negative, or neutral — and says when it isn't sure.",
     problem: "The first version learned from 48 made-up sentences and got only 51% of real tweets right.",
     solution: "Retrained AraBERT on 17,000 real tweets and reviews with de-duplicated splits, then merged two fine-tuned models to handle reviews while still recognizing most neutral sentences. Served with FastAPI and an Arabic web page.",
