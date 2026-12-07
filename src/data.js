@@ -43,7 +43,7 @@ export const PROJECTS = [
     solution: "Django REST API with role permissions, cookie sessions with CSRF and an authenticated WebSocket for live notifications. Reported problems are sent in the background (Celery) to a separate FastAPI analysis service that asks an LLM for a diagnosis written for the operator and another for the technician, with a local Ollama model as fallback. Next.js web app and an Expo mobile app share the same API.",
     impact: "Deployed for free on Render, Vercel and Neon with a public demo whose data resets every night. The dashboard computes MTBF and MTTR per machine; 334 backend tests cover stock quantities, assignments, reports and security rules.",
     tags: ["Django", "FastAPI", "Next.js", "React Native", "Celery", "LLM"],
-    github: "#",
+    github: "https://github.com/Mohamedbr-Dev/emka-fixPro",
     demo: "https://emka-fixpro.vercel.app",
     year: 2025,
     color: "teal",
