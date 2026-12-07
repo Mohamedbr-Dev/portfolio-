@@ -27,7 +27,7 @@ export const PROJECTS = [
     solution: "React storefront, a Node.js gateway (JWT, validation, rate limits, Stripe) and a Spring Boot API on PostgreSQL. Stock is reserved with one atomic SQL update per product, prices are computed only on the server, and Stripe webhooks are signature-verified and idempotent. The API is reachable only through the gateway.",
     impact: "110 automated tests across the three layers, including a concurrency test: 10 simultaneous checkouts for 3 units on real PostgreSQL — exactly 3 succeed. An earlier lock-based version passed on H2 but oversold on PostgreSQL; that bug is why integration tests run on the real database.",
     tags: ["Spring Boot", "Node.js", "React", "PostgreSQL", "Stripe", "Docker"],
-    github: "https://github.com/Mohamedbr-Dev/Cedarline_ecommerce",
+    github: "#", // private repository: code shown on request
     demo: "https://cedarline-jet.vercel.app",
     year: 2026,
     featured: true,
@@ -88,7 +88,7 @@ export const PROJECTS = [
     solution: "FastAPI backend on PostgreSQL computes a skill-gap profile from quiz results and progress. A decision-tree model picks the difficulty of the next mission, and missions are ranked by how well they close the learner's gaps, with at most 3 per difficulty tier. React frontend with an RPG dashboard.",
     impact: "MVP with onboarding quiz, adaptive 12-mission board, notifications and an admin panel. The adaptive model is trained on synthetic data for now — real learner data is the next step.",
     tags: ["FastAPI", "React", "scikit-learn", "PostgreSQL"],
-    github: "https://github.com/Mohamedbr-Dev/advanturer-mvp",
+    github: "#", // private repository: code shown on request
     demo: "#",
     year: 2026,
     color: "purple",

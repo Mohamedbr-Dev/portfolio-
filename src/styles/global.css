@@ -676,12 +676,6 @@ section {
   letter-spacing: 0.2px;
 }
 
-.ptag.featured-tag {
-  color: var(--accent);
-  background: var(--accent-soft);
-  border-color: var(--accent-border);
-}
-
 .proj-links {
   display: flex;
   gap: 8px;

@@ -118,7 +118,6 @@ function ProjectDetail({ project, onClose }) {
 
             {/* Tags */}
             <div className="modal-tags">
-              {project.featured && <span className="ptag featured-tag">Featured</span>}
               {project.tags.map(t => <span className="ptag" key={t}>{t}</span>)}
             </div>
 
@@ -141,8 +140,8 @@ function ProjectDetail({ project, onClose }) {
                   <IconGithub /> Source Code
                 </a>
               ) : (
-                <span className="modal-btn-source disabled">
-                  <IconGithub /> Private repo
+                <span className="modal-btn-source disabled" title="Private repository — ask me for a walkthrough">
+                  <IconGithub /> Code on request
                 </span>
               )}
             </div>
@@ -216,7 +215,7 @@ export function Nav() {
               onVolumeChange={sound.setVolume}
             />
           )}
-          <a href={`mailto:${ME.email}`} className="nav-cta">Hire me</a>
+          <a href="#contact" className="nav-cta">Hire me</a>
         </div>
       </div>
     </nav>
@@ -350,7 +349,6 @@ function ProjectCard({ project, featured, onClick }) {
       {/* Footer: tags + view button */}
       <div className="proj-footer">
         <div className="proj-tags">
-          {project.featured && <span className="ptag featured-tag">Featured</span>}
           {project.tags.map(t => <span className="ptag" key={t}>{t}</span>)}
         </div>
         <span className="proj-view-btn" aria-hidden="true">
@@ -491,13 +489,52 @@ export function Contact() {
             <a href={`https://${ME.linkedin}`} target="_blank" rel="noreferrer" className="c-link">
               LinkedIn <IconArrow />
             </a>
-            <a href={`mailto:${ME.email}`} className="c-link main">
-              Email me <IconArrow />
+            <a
+              href={`https://mail.google.com/mail/?view=cm&to=${ME.email}`}
+              target="_blank" rel="noreferrer" className="c-link"
+            >
+              Gmail <IconArrow />
             </a>
+            <CopyEmail />
           </div>
         </div>
       </div>
     </section>
+  )
+}
+
+/* Copies the address: mailto links open nothing on computers without a mail app */
+function CopyEmail() {
+  const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    if (!copied) return
+    const t = setTimeout(() => setCopied(false), 2000)
+    return () => clearTimeout(t)
+  }, [copied])
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(ME.email)
+    } catch {
+      // Older browsers, or clipboard permission refused: copy through a hidden field
+      const field = document.createElement('textarea')
+      field.value = ME.email
+      field.setAttribute('readonly', '')
+      field.style.position = 'fixed'
+      field.style.opacity = '0'
+      document.body.appendChild(field)
+      field.select()
+      document.execCommand('copy')
+      field.remove()
+    }
+    setCopied(true)
+  }
+
+  return (
+    <button type="button" onClick={copy} className="c-link main" aria-live="polite">
+      {copied ? 'Copied ✓' : 'Copy email'}
+    </button>
   )
 }
 
@@ -512,7 +549,7 @@ export function Footer() {
         <div className="footer-links">
           <a href={`https://${ME.github}`}  target="_blank" rel="noreferrer">GitHub</a>
           <a href={`https://${ME.linkedin}`} target="_blank" rel="noreferrer">LinkedIn</a>
-          <a href={`mailto:${ME.email}`}>Email</a>
+          <a href="#contact">Email</a>
         </div>
       </div>
     </footer>
