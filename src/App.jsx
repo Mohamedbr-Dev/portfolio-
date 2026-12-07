@@ -1,4 +1,4 @@
-import { useEffect, useState, createContext, useContext } from 'react'
+import { useEffect, useState } from 'react'
 import './styles/global.css'
 import {
   useCursor,
@@ -10,6 +10,7 @@ import {
   useScramble,
 } from './hooks/useAnimations'
 import { useSoundSystem, SoundSystem } from './hooks/useSound'
+import { SoundCtx } from './soundContext'
 import {
   Loader,
   Nav,
@@ -21,10 +22,6 @@ import {
   Contact,
   Footer,
 } from './components/Sections'
-
-// ── Sound context ─────────────────────────────────────────────
-export const SoundCtx = createContext(null)
-export const useSound = () => useContext(SoundCtx)
 
 export default function App() {
   const [loaderDone, setLoaderDone] = useState(false)

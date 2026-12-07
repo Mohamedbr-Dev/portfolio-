@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { ME, PROJECTS, SKILLS, EXPERIENCE, STATS } from '../data'
 import { SoundSettings } from './SoundSettings'
-import { useSound } from '../App'
+import { useSound } from '../soundContext'
 
 /* ══════════════════════════════════════════════════════════
    ICONS
@@ -30,28 +30,18 @@ const IconGithub = () => (
   </svg>
 )
 
+const svg = (children) => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+    {children}
+  </svg>
+)
+
 const PROJECT_ICONS = {
-  purple: (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-    </svg>
-  ),
-  teal: (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="12" cy="12" r="10"/>
-      <polyline points="12 6 12 12 16 14"/>
-    </svg>
-  ),
-  coral: (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
-    </svg>
-  ),
-  blue: (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-    </svg>
-  ),
+  cart:   svg(<><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L22 8H6"/></>),
+  wrench: svg(<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>),
+  mic:    svg(<><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></>),
+  chat:   svg(<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>),
+  layers: svg(<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>),
 }
 
 const COLOR_MAP = {
@@ -117,7 +107,7 @@ function ProjectDetail({ project, onClose }) {
             {/* Icon + Title + Year */}
             <div className="modal-proj-header">
               <div className="modal-icon" style={{ background: c.bg, color: c.color }}>
-                {PROJECT_ICONS[project.color]}
+                {PROJECT_ICONS[project.icon]}
               </div>
               <div className="modal-proj-title-wrap">
                 <div className="modal-proj-name">{project.name}</div>
@@ -254,7 +244,7 @@ export function Hero() {
         </h1>
 
         <p className="hero-role reveal">
-          <strong>Full Stack Developer</strong> — {ME.roleDetail}
+          <strong>{ME.role}</strong> — {ME.roleDetail}
         </p>
 
         <p className="hero-desc reveal">{ME.bio}</p>
@@ -290,7 +280,7 @@ export function Projects() {
             <h2 className="section-title reveal">Real problems, real solutions.</h2>
           </div>
           <p className="section-note reveal">
-            Click any project to explore the full case study, demo, and source code.
+            Open any project for the case study: the problem, how it was built, and what the numbers say.
           </p>
         </div>
 
@@ -342,7 +332,7 @@ function ProjectCard({ project, featured, onClick }) {
     >
       {/* Icon */}
       <div className="proj-icon" style={{ background: c.bg, color: c.color }}>
-        {PROJECT_ICONS[project.color]}
+        {PROJECT_ICONS[project.icon]}
       </div>
 
       {/* Title row */}
@@ -382,18 +372,18 @@ export function About() {
         <div className="about-row">
           <div className="about-body">
             <p className="reveal about-lead">
-              Full Stack Developer from Tunisia — I bridge engineering and visual craft
-              to build apps that perform well and feel great.
+              Full-stack and AI engineer from Tunisia. I take products from an empty
+              repository to a live demo — and I test them like someone is trying to break them.
             </p>
             <p className="reveal">
-              My work spans <strong>backend APIs</strong>, <strong>frontend interfaces</strong>,
-              and <strong>AI/ML systems</strong>. I've built gamified platforms, industrial AI
-              dashboards, inventory systems, and real-time chat — always with a bias toward
-              shipping clean, production-ready software.
+              My work spans <strong>backend APIs</strong> (Django, FastAPI, Spring Boot),
+              <strong> web and mobile apps</strong> (React, Next.js, Expo) and
+              <strong> applied AI</strong>: a fine-tuned Arabic sentiment model, LLM analysis of
+              industrial breakdowns, and a voice assistant that understands Tunisian Arabic.
             </p>
             <p className="reveal">
-              I care about product thinking, clean code, and turning technical requirements
-              into systems that are useful, maintainable, and ready for real users.
+              I care about the unglamorous parts: concurrency, security, honest metrics,
+              and writing down where a system still fails — not only where it works.
             </p>
           </div>
           <div className="stat-grid">
@@ -425,7 +415,7 @@ export function SkillsSection() {
             <h2 className="section-title reveal">Tools I work with daily.</h2>
           </div>
           <p className="section-note reveal">
-            No decorative skill bars — just battle-tested tools used in real production systems.
+            No skill bars — only tools used in the projects above.
           </p>
         </div>
         <div className="skills-grid">

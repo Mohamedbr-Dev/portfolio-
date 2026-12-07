@@ -81,34 +81,31 @@ export function useParticles() {
       height = canvas.height = window.innerHeight
     }
 
-    class Particle {
-      constructor() { this.reset() }
-      reset() {
-        this.x  = Math.random() * width
-        this.y  = Math.random() * height
-        this.vx = (Math.random() - 0.5) * 0.18
-        this.vy = (Math.random() - 0.5) * 0.18
-        this.r  = Math.random() * 1.1 + 0.3
-        // mostly purple, some teal
-        this.c  = Math.random() > 0.65 ? '167,139,250' : '29,158,117'
-      }
-      update() {
-        this.x += this.vx
-        this.y += this.vy
-        if (this.x < 0 || this.x > width || this.y < 0 || this.y > height) this.reset()
-      }
-      draw() {
-        ctx.beginPath()
-        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(${this.c}, 0.2)`
-        ctx.fill()
-      }
+    // mostly purple, some teal
+    const resetParticle = (p) => {
+      p.x  = Math.random() * width
+      p.y  = Math.random() * height
+      p.vx = (Math.random() - 0.5) * 0.18
+      p.vy = (Math.random() - 0.5) * 0.18
+      p.r  = Math.random() * 1.1 + 0.3
+      p.c  = Math.random() > 0.65 ? '167,139,250' : '29,158,117'
+      return p
+    }
+
+    const stepParticle = (p) => {
+      p.x += p.vx
+      p.y += p.vy
+      if (p.x < 0 || p.x > width || p.y < 0 || p.y > height) resetParticle(p)
+      ctx.beginPath()
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
+      ctx.fillStyle = `rgba(${p.c}, 0.2)`
+      ctx.fill()
     }
 
     const init = () => {
       resize()
       const count = window.innerWidth < 768 ? 18 : 50
-      particles = Array.from({ length: count }, () => new Particle())
+      particles = Array.from({ length: count }, () => resetParticle({}))
     }
 
     const draw = () => {
@@ -130,7 +127,7 @@ export function useParticles() {
         }
       }
 
-      particles.forEach(p => { p.update(); p.draw() })
+      particles.forEach(stepParticle)
       raf = requestAnimationFrame(draw)
     }
 

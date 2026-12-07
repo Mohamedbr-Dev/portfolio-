@@ -1710,11 +1710,14 @@ footer {
   .proj-case { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 640px) {
-  :root { --gap: 56px; --radius: 12px; }
-
+/* Touch screens: no custom cursor, at any width */
+@media (hover: none), (pointer: coarse) {
   body, button, a { cursor: auto; }
   #cur, #cur-ring { display: none; }
+}
+
+@media (max-width: 640px) {
+  :root { --gap: 56px; --radius: 12px; }
 
   .inner { padding: 0 18px; }
 
