@@ -14,10 +14,9 @@ skills and CV.
 |---|---|---|
 | **Cedarline** | Full-stack e-commerce: React, Node.js gateway, Spring Boot API, Stripe; 110 tests | [demo](https://cedarline-jet.vercel.app) |
 | **Emka FixPro** | Industrial maintenance platform with AI breakdown analysis; web + mobile | [code](https://github.com/Mohamedbr-Dev/emka-fixPro) · [demo](https://emka-fixpro.vercel.app) |
-| **Your First Week** | A junior developer's first week at a startup, as a browser game; English + Arabic | [code](https://github.com/Mohamedbr-Dev/first-week) · [demo](https://first-week-demo.vercel.app) |
+| **Your First Week** | A junior developer's first week at a startup, as a browser game; English + Arabic (started as DevPath) | [code](https://github.com/Mohamedbr-Dev/first-week) · [demo](https://first-week-demo.vercel.app) |
 | **VoxDB** | A small-business app you run by speaking Tunisian Arabic | — |
 | **Sada · صدى** | Arabic sentiment analysis with fine-tuned AraBERT | [code](https://github.com/Mohamedbr-Dev/arabic-sentiment-analysis) · [demo](https://medtn12-arabic-sentiment-analysis.static.hf.space) |
-| **DevPath** | Gamified, adaptive learning path for developers | — |
 
 ## Built with
 

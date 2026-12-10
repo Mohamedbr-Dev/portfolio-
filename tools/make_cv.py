@@ -119,10 +119,14 @@ bullets([
     "On a 385-sentence test set: correct actions from 47.5% to 80%, wrong actions from 30 to 0.",
 ])
 story.append(Spacer(1, 3))
-row("DevPath — Adaptive learning path for developers", "FastAPI · scikit-learn · React")
+row("Your First Week — Developer job simulator", "React · FastAPI · PostgreSQL · Playwright")
 bullets([
-    "RPG-style career app: a decision-tree model sets the next mission's difficulty and a cosine-similarity ranker "
-    "picks missions that close each learner's skill gaps.",
+    "Browser game of a junior developer's first week: customer bugs, PR reviews, a production incident and vague requests, "
+    "with real JavaScript run in a sandboxed Web Worker. English and Arabic; optional accounts with synced saves.",
+    "Missions are generated from a seed and proven by a quality gate (checks fail before the fix, pass after). "
+    "529 unit, 78 browser and 34 API tests. Rebuilt from DevPath, an RPG learning path with AI-generated missions, to run at zero cost. "
+    + link("https://first-week-demo.vercel.app", "Live demo") + " · "
+    + link("https://github.com/Mohamedbr-Dev/first-week", "source") + ".",
 ])
 
 section("Education")
