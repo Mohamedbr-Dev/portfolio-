@@ -42,6 +42,7 @@ const PROJECT_ICONS = {
   mic:    svg(<><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></>),
   chat:   svg(<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>),
   layers: svg(<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>),
+  code:   svg(<path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>),
 }
 
 const COLOR_MAP = {

@@ -50,6 +50,21 @@ export const PROJECTS = [
     icon: "wrench",
   },
   {
+    id: "first-week",
+    name: "Your First Week",
+    subtitle: "A junior developer's first week, as a browser game",
+    desc: "You join Kangaroo Express, a small delivery startup, for five days: customer bugs, PR reviews, a production incident, small features and vague requests, with real JavaScript you write and run in the browser. In English or Arabic.",
+    problem: "Juniors learn syntax from courses, then freeze at work: a bug report names no file, a green PR still hides a mistake, an incident needs a decision now. Courses rarely let you practise that.",
+    solution: "Every mission is generated from a seed: a healthy project, a known human mistake planted in it, and hidden checks that must fail before the fix and pass after it. A quality gate proves this for every mission. The player's code runs in a Web Worker inside a sandboxed iframe with no network. React 19 + Vite on Vercel; optional accounts on a small FastAPI + PostgreSQL API with synced saves and conflict handling.",
+    impact: "Live with zero running cost and no AI at runtime. 529 unit tests, 78 browser tests in both languages and 34 API tests. A security pass found that the login rate limit never fired behind Cloudflare; it now keys on the real client address, verified on the live site.",
+    tags: ["React", "Vite", "FastAPI", "PostgreSQL", "Playwright", "i18n"],
+    github: "https://github.com/Mohamedbr-Dev/first-week",
+    demo: "https://first-week-demo.vercel.app",
+    year: 2026,
+    color: "coral",
+    icon: "code",
+  },
+  {
     id: "voxdb",
     name: "VoxDB",
     subtitle: "Run a small business by talking to it",
@@ -143,8 +158,8 @@ export const EXPERIENCE = [
 
 // ─── Stats ────────────────────────────────────────────────────
 export const STATS = [
-  { number: 5,   suffix: "",  label: "Products built end to end" },
-  { number: 3,   suffix: "",  label: "Live demos online" },
+  { number: 6,   suffix: "",  label: "Products built end to end" },
+  { number: 4,   suffix: "",  label: "Live demos online" },
   { number: 500, suffix: "+", label: "Automated tests written" },
   { number: 3,   suffix: "",  label: "Languages spoken" },
 ]
